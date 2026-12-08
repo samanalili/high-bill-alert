@@ -11,3 +11,6 @@ venv/
 
 # Local billing and customer data
 data/*.csv
+
+# generated alert emails
+data/emails/

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<!-- high bill alert email. the names in curly braces get filled in by email_html() in hba/messages.py -->
+<!-- styles are inline on purpose, most email apps strip <style> blocks -->
+<html>
+<head><meta charset="utf-8"><title>Unusual electric usage</title></head>
+<body style="margin:0;background:#f1f1ef;font-family:Helvetica,Arial,sans-serif;color:#222">
+<div style="max-width:600px;margin:0 auto;background:#fff">
+
+  <!-- header: logo + masked account number -->
+  <div style="padding:24px 32px;border-bottom:1px solid #e5e5e2">
+    <div style="font-size:26px;font-weight:bold;color:#2a78d6">LADWP</div>
+    <div style="font-size:12px;color:#52514e">Account ****{account_last4}</div>
+  </div>
+
+  <!-- the forecast: projected bill + how it compares to last year -->
+  <div style="padding:32px;text-align:center">
+    <div style="font-size:13px;color:#52514e">Billing period {period}</div>
+    <h1 style="font-size:26px;font-weight:normal;margin:8px 0 12px">{headline}</h1>
+    <div style="font-size:15px">{compare}</div>
+  </div>
+
+  <!-- side by side bars so the jump is easy to see -->
+  <div style="background:#f7f7f5;padding:24px 32px">
+    {bars}
+    {budget_note}
+    {tier_note}
+    <div style="font-size:12px;color:#52514e;margin-top:16px">Based on your use through {through}.</div>
+  </div>
+
+  <!-- ways to save -->
+  <div style="padding:28px 32px">
+    <h2 style="font-size:18px;text-align:center;margin:0 0 20px">Ways to save</h2>
+    {tips}
+    <div style="text-align:center;margin-top:24px">
+      <a href="#" style="background:#2a78d6;color:#fff;text-decoration:none;padding:10px 20px;border-radius:4px;font-size:13px;font-weight:bold">SEE MORE WAYS TO SAVE</a>
+    </div>
+  </div>
+
+  <!-- footer -->
+  <div style="background:#f7f7f5;padding:20px 32px;font-size:11px;color:#52514e;line-height:1.6">
+    This is an estimate based on your use so far this billing period. Your actual bill may be different.<br>
+    <a href="#" style="color:#52514e">Manage alert preferences</a> &middot;
+    <a href="#" style="color:#52514e">Unsubscribe from these alerts</a>
+  </div>
+
+</div>
+</body>
+</html>

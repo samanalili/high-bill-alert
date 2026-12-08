@@ -27,7 +27,8 @@ real systems, and it doesn't use any weather data.
 - `mdms_daily_usage.csv`: daily kWh per account for this cycle and the same cycle last year
   (stands in for MDMS)
 - `billing.csv`: one row per account with the current cycle dates, last year's kWh and bill for
-  the same cycle, years of history, opt-out flag, and how they want to be contacted
+  the same cycle, years of history, opt-out flag, budget billing flag, and how they want to be
+  contacted
 
 What happens when it runs:
 
@@ -43,8 +44,18 @@ What happens when it runs:
    (account, channel, projected bill, last year's bill, % change, message), the account is logged in
    `sent_alerts.csv`, and a summary prints.
 
+**Messages** (`hba/messages.py`):
+
+- Text alerts are one SMS (under 160 characters): projected bill, how much more than last year, and a tip.
+- Email alerts are saved as html in `data/emails/`. The layout is in `hba/templates/alert_email.html`:
+  projected bill up top, "$X more than the same time last year", bars comparing the two, ways to save,
+  and a footer with preferences/unsubscribe.
+- Budget billing customers get kWh and % instead of dollars, since their payment is flat, plus a note
+  that using more can raise their payment when it's recalculated. If `billing.csv` has no
+  `budget_billing` column, everyone's treated as not on it.
+
 Rates and thresholds are constants at the top of `run_alerts.py`. To run the same date again from
-scratch, delete `data/alerts_out.csv` and `data/sent_alerts.csv`.
+scratch, delete `data/alerts_out.csv`, `data/sent_alerts.csv` and `data/emails/`.
 
 ### Front end
 
@@ -57,10 +68,13 @@ A page for running the same job by clicking instead of typing. It uses the funct
 - The sliders change the usage and dollar thresholds, so you can show how that changes who gets
   an alert. Move them and hit run again.
 - The top shows how many accounts were checked, skipped, not alerted, and alerted. Under that is a
-  table with each account's result, and each alert's message shown as a text bubble.
+  table with each account's result, text alerts shown as bubbles, and a tab per email alert
+  showing the actual email.
 - The chart shows one account's running kWh this cycle vs the same cycle last year, with the
   projection to the end of the cycle as a dashed line.
-- **Reset** deletes `alerts_out.csv` and `sent_alerts.csv` so you can rerun the same date from scratch.
+- **Reset** deletes `alerts_out.csv`, `sent_alerts.csv` and the saved emails so you can rerun the same
+  date from scratch.
 
-The sample data has 7 accounts: bought an EV (alerts), hot summer (alerts, no weather check yet),
-steady, just under 15%, under 2 years of history, commercial, and opted out.
+The sample data has 8 accounts: bought an EV (alerts by text), hot summer (alerts by email, no weather
+check yet), EV on budget billing (alerts by email), steady, just under 15%, under 2 years of history,
+commercial, and opted out.

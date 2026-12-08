@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>High Bill Alert</title></head>
+<body style="margin:0;padding:40px;background:#e4e4e0;font-family:Helvetica,Arial,sans-serif">
+  <div style="font-size:22px;font-weight:bold;margin-bottom:24px">High Bill Alert</div>
+  <div style="display:flex;gap:48px;align-items:flex-start">
+    <div>
+      <div style="font-size:14px;color:#52514e;margin-bottom:8px">Email · Subject: Unusual electric usage</div>
+      <iframe srcdoc="&lt;!DOCTYPE html&gt;
+&lt;!-- high bill alert email. the names in curly braces get filled in by email_html() in hba/messages.py --&gt;
+&lt;!-- styles are inline on purpose, most email apps strip &lt;style&gt; blocks --&gt;
+&lt;html&gt;
+&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;title&gt;Unusual electric usage&lt;/title&gt;&lt;/head&gt;
+&lt;body style=&quot;margin:0;background:#f1f1ef;font-family:Helvetica,Arial,sans-serif;color:#222&quot;&gt;
+&lt;div style=&quot;max-width:600px;margin:0 auto;background:#fff&quot;&gt;
+
+  &lt;!-- header: logo + masked account number --&gt;
+  &lt;div style=&quot;padding:24px 32px;border-bottom:1px solid #e5e5e2&quot;&gt;
+    &lt;div style=&quot;font-size:26px;font-weight:bold;color:#2a78d6&quot;&gt;LADWP&lt;/div&gt;
+    &lt;div style=&quot;font-size:12px;color:#52514e&quot;&gt;Account ****1007&lt;/div&gt;
+  &lt;/div&gt;
+
+  &lt;!-- the forecast: projected bill + how it compares to last year --&gt;
+  &lt;div style=&quot;padding:32px;text-align:center&quot;&gt;
+    &lt;div style=&quot;font-size:13px;color:#52514e&quot;&gt;Billing period Aug 1 – Sep 30, 2026&lt;/div&gt;
+    &lt;h1 style=&quot;font-size:26px;font-weight:normal;margin:8px 0 12px&quot;&gt;Your bill is projected to be $549.36&lt;/h1&gt;
+    &lt;div style=&quot;font-size:15px&quot;&gt;That&#x27;s $194.34 more than the same time last year.&lt;/div&gt;
+  &lt;/div&gt;
+
+  &lt;!-- side by side bars so the jump is easy to see --&gt;
+  &lt;div style=&quot;background:#f7f7f5;padding:24px 32px&quot;&gt;
+    &lt;div style=&#x27;font-size:13px;color:#52514e;margin:10px 0 4px&#x27;&gt;Same period last year&lt;span style=&#x27;float:right;font-weight:bold;color:#222&#x27;&gt;$355&lt;/span&gt;&lt;/div&gt;&lt;div style=&#x27;background:#9a9993;height:14px;border-radius:7px;width:65%&#x27;&gt;&lt;/div&gt;&lt;div style=&#x27;font-size:13px;color:#52514e;margin:10px 0 4px&#x27;&gt;This period, projected&lt;span style=&#x27;float:right;font-weight:bold;color:#222&#x27;&gt;$549&lt;/span&gt;&lt;/div&gt;&lt;div style=&#x27;background:#2a78d6;height:14px;border-radius:7px;width:100%&#x27;&gt;&lt;/div&gt;
+    
+    &lt;p style=&#x27;font-size:14px;color:#52514e;margin:16px 0 0&#x27;&gt;You&#x27;re on track to use over 1,000 kWh. Use above that is billed at the higher Tier 2 rate.&lt;/p&gt;
+    &lt;div style=&quot;font-size:12px;color:#52514e;margin-top:16px&quot;&gt;Based on your use through Aug 31.&lt;/div&gt;
+  &lt;/div&gt;
+
+  &lt;!-- ways to save --&gt;
+  &lt;div style=&quot;padding:28px 32px&quot;&gt;
+    &lt;h2 style=&quot;font-size:18px;text-align:center;margin:0 0 20px&quot;&gt;Ways to save&lt;/h2&gt;
+    &lt;p style=&#x27;margin:0 0 16px&#x27;&gt;&lt;b style=&#x27;color:#2a78d6&#x27;&gt;Raise your thermostat a few degrees&lt;/b&gt;&lt;br&gt;&lt;span style=&#x27;font-size:14px;color:#52514e&#x27;&gt;Cooling is a big part of summer use. Try 78F when you&#x27;re home and higher when you&#x27;re away.&lt;/span&gt;&lt;/p&gt;&lt;p style=&#x27;margin:0 0 16px&#x27;&gt;&lt;b style=&#x27;color:#2a78d6&#x27;&gt;Run big appliances after 8pm&lt;/b&gt;&lt;br&gt;&lt;span style=&#x27;font-size:14px;color:#52514e&#x27;&gt;Dishwashers, washers and dryers use less of your peak-hour power later in the evening.&lt;/span&gt;&lt;/p&gt;&lt;p style=&#x27;margin:0 0 16px&#x27;&gt;&lt;b style=&#x27;color:#2a78d6&#x27;&gt;Check your AC filter&lt;/b&gt;&lt;br&gt;&lt;span style=&#x27;font-size:14px;color:#52514e&#x27;&gt;A dirty filter makes your AC work harder. Clean or replace it every month in summer.&lt;/span&gt;&lt;/p&gt;
+    &lt;div style=&quot;text-align:center;margin-top:24px&quot;&gt;
+      &lt;a href=&quot;#&quot; style=&quot;background:#2a78d6;color:#fff;text-decoration:none;padding:10px 20px;border-radius:4px;font-size:13px;font-weight:bold&quot;&gt;SEE MORE WAYS TO SAVE&lt;/a&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+
+  &lt;!-- footer --&gt;
+  &lt;div style=&quot;background:#f7f7f5;padding:20px 32px;font-size:11px;color:#52514e;line-height:1.6&quot;&gt;
+    This is an estimate based on your use so far this billing period. Your actual bill may be different.&lt;br&gt;
+    &lt;a href=&quot;#&quot; style=&quot;color:#52514e&quot;&gt;Manage alert preferences&lt;/a&gt; &amp;middot;
+    &lt;a href=&quot;#&quot; style=&quot;color:#52514e&quot;&gt;Unsubscribe from these alerts&lt;/a&gt;
+  &lt;/div&gt;
+
+&lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+" style="width:600px;height:850px;border:0;
+              box-shadow:0 2px 12px rgba(0,0,0,.15)"></iframe>
+    </div>
+    <div>
+      <div style="font-size:14px;color:#52514e;margin-bottom:8px">Text · 125 characters</div>
+      
+<div style="width:300px;height:600px;border:10px solid #222;border-radius:40px;background:#fff;
+            font-family:Helvetica,Arial,sans-serif;overflow:hidden">
+  <div style="background:#f6f6f6;border-bottom:1px solid #ddd;padding:28px 0 10px;text-align:center">
+    <div style="width:36px;height:36px;border-radius:50%;background:#2a78d6;color:#fff;margin:0 auto 4px;
+                line-height:36px;font-size:13px;font-weight:bold">DWP</div>
+    <div style="font-size:12px">LADWP</div>
+  </div>
+  <div style="padding:16px 12px">
+    <div style="font-size:11px;color:#999;text-align:center;margin-bottom:8px">Mon, Aug 31 6:02 PM</div>
+    <div style="background:#e9e9eb;border-radius:18px;padding:10px 14px;font-size:14px;line-height:1.35;
+                max-width:230px">LADWP: Your bill is on pace for about $549, $194 more than this time last year. Tip: Set your thermostat 3-5F higher to save.</div>
+  </div>
+</div>
+    </div>
+  </div>
+</body></html>

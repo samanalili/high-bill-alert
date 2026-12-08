@@ -3,10 +3,12 @@
 
 import html
 import os
+import shutil
 
 import matplotlib.pyplot as plt
 import pandas as pd
 import streamlit as st
+import streamlit.components.v1 as components
 
 import run_alerts as ra
 
@@ -37,8 +39,9 @@ if b2.button("Reset"):
     for f in [ra.OUT_FILE, ra.SENT_FILE]:
         if os.path.exists(f):
             os.remove(f)
+    shutil.rmtree(ra.EMAIL_DIR, ignore_errors=True)
     st.session_state.pop("results", None)
-    st.success("Cleared alerts_out.csv and sent_alerts.csv")
+    st.success("Cleared alerts_out.csv, sent_alerts.csv and the saved emails")
 
 if "results" not in st.session_state:
     st.info("Pick a date and hit run.")
@@ -69,10 +72,11 @@ with left:
     table = pd.DataFrame(results)[["account_id", "result", "detail"]]
     st.dataframe(table, hide_index=True, use_container_width=True)
 
-# the actual messages, as little text bubbles. $ gets swapped so markdown doesn't treat it as math
+# the texts, as little bubbles. $ gets swapped so markdown doesn't treat it as math
+# email alerts show up further down as the real email instead
 with right:
     for x in results:
-        if x["result"] != "alerted":
+        if x["result"] != "alerted" or x["channel"] == "email":
             continue
         msg = html.escape(x["message"]).replace("$", "&#36;")
         st.markdown(
@@ -81,6 +85,14 @@ with right:
             f"border-bottom-left-radius:4px;margin:2px 0 14px;max-width:420px'>{msg}</div>",
             unsafe_allow_html=True)
 
+# each email alert, shown the way the customer would see it
+emails = [x for x in results if x["result"] == "alerted" and x["channel"] == "email"]
+if emails:
+    st.subheader("Email alerts")
+    tabs = st.tabs([x["account_id"] for x in emails])
+    for tab, x in zip(tabs, emails):
+        with tab, open(x["email_file"]) as f:
+            components.html(f.read(), height=900, scrolling=True)
 
 # chart: running kWh this cycle vs same cycle last year, plus the projection
 st.subheader("This cycle vs last year")

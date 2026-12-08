@@ -7,14 +7,17 @@ from hba.messages import customer_message
 from hba.pricing import price_bill
 
 
+# learns how much this house's use goes up on hot days
+# kwh = a + b * max(0, temp - 72), plain least squares
 def fit_weather_model(daily):
-    # kwh = a + b * max(0, temp - 72), plain least squares
     x = np.maximum(0, daily["temp_f"].values - config.AC_BASE_TEMP_F)
     X = np.column_stack([np.ones(len(x)), x])
     (a, b), *_ = np.linalg.lstsq(X, daily["kwh"].values, rcond=None)
     return a, b
 
 
+# the full check for one account on one day of a cycle: projected bill, the rules,
+# the weather check, the cause, and the message
 def evaluate(df, cycle_start, day):
     # df: one account's daily data with date, kwh, temp_f
     # day: how many days of this cycle we've seen (day 1 = cycle start)
@@ -78,6 +81,6 @@ def evaluate(df, cycle_start, day):
     return r
 
 
+# the official call, which is evaluate() run once at the halfway day
 def alert_decision(df, cycle_start):
-    # the official call is made once, at the halfway day
     return evaluate(df, cycle_start, halfway_day(cycle_start))

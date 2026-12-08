@@ -22,12 +22,14 @@ LOW_USAGE_YEAR = 2021       # the one weirdly low bill (about 6.7 kWh/day)
 LOW_USAGE_KWH_DAY = 8
 
 
+# turns money/number text into numbers: "$1,234.56" -> 1234.56, blanks -> NaN
 def to_number(s):
-    # "$1,234.56" -> 1234.56, blanks -> NaN
     return pd.to_numeric(s.astype(str).str.replace(r"[$,]", "", regex=True).str.strip(),
                          errors="coerce")
 
 
+# reads the bill export (csv or excel), keeps the columns in COLUMNS, and turns the
+# dates and money columns into real dates and numbers
 def load_bills(path):
     path = Path(path)
     if path.suffix.lower() in (".xlsx", ".xls"):
@@ -49,6 +51,8 @@ def load_bills(path):
     return df
 
 
+# gets rid of the junk rows ($0 duplicates, long rebills), fills in missing start dates,
+# and adds kWh/day
 def clean_bills(df):
     df = df.copy()
     n_start = len(df)
@@ -79,8 +83,8 @@ def clean_bills(df):
     return df
 
 
+# for each bill, finds the bill read closest to one year earlier and how much usage changed
 def add_same_cycle_last_year(df, tolerance_days=20):
-    # for each bill, find the bill read closest to one year earlier
     df = df.copy()
     baselines = df[~df["exclude_from_baseline"]]
     ly_kwh_day = []
@@ -96,7 +100,7 @@ def add_same_cycle_last_year(df, tolerance_days=20):
     return df
 
 
+# average kWh/day by the month the bill was read, across all years
 def monthly_seasonality(df):
-    # average kWh/day by the month the bill was read, across all years
     ok = df[~df["exclude_from_baseline"]]
     return ok.groupby(ok["read_date"].dt.month)["kwh_per_day"].mean().round(1)

@@ -14,6 +14,8 @@ from hba.simulate import PROFILES, make_profile
 RAW_DIR = Path(__file__).parent / "data" / "raw"
 
 
+# runs every simulated profile through every cycle at the halfway day, prints the
+# results table and one example message for the ev and hot profiles
 def run_simulated():
     cycles = cycle_starts_between("2025-12-01", "2026-10-01")
     rows = []
@@ -42,6 +44,8 @@ def run_simulated():
         print(f"\n{PROFILES[name]}, {cycle_label(start)} message:\n  {r['message']}")
 
 
+# checks the real bill export in data/raw if there is one: usage by month, the last 8
+# bills vs last year, and whether our pricing matches the bill
 def run_real():
     files = [p for p in RAW_DIR.iterdir() if p.suffix.lower() in (".csv", ".xlsx", ".xls")]
     if not files:

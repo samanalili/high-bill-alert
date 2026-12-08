@@ -19,6 +19,7 @@ st.set_page_config(page_title="High Bill Alert", layout="wide")
 st.title("High Bill Alert demo")
 
 
+# makes a profile's data once and caches it so moving the slider doesn't redo it
 @st.cache_data
 def load_profile(name):
     return make_profile(name)
@@ -71,24 +72,26 @@ with left:
     ax.legend(frameon=False, loc="upper left")
     st.pyplot(fig)
 
-    # chart 2: daily kWh bars on top, daily high temp underneath on the same days
-    fig, (ax1, ax2) = plt.subplots(2, 1, figsize=(9, 4.5), sharex=True,
-                                   gridspec_kw={"height_ratios": [3, 2]})
+    # chart 2: daily kWh bars
+    # weather check is off for the initial demo, so the temp panel underneath is commented out
+    # fig, (ax1, ax2) = plt.subplots(2, 1, figsize=(9, 4.5), sharex=True,
+    #                                gridspec_kw={"height_ratios": [3, 2]})
+    fig, ax1 = plt.subplots(figsize=(9, 3))
     ax1.bar(x_now, so_far["kwh"], color=THIS_YEAR, width=0.8, label="This cycle")
     ax1.plot(x_ly, last_year["kwh"], color=LAST_YEAR, lw=1.5, label="Last year")
     ax1.set_ylabel("kWh per day")
     ax1.legend(frameon=False, loc="upper left", ncol=2)
-    ax2.plot(x_now, so_far["temp_f"], color=TEMP, lw=2, label="This cycle")
-    ax2.plot(x_ly, last_year["temp_f"], color=LAST_YEAR, lw=1.5, label="Last year")
-    ax2.axhline(config.AC_BASE_TEMP_F, color=MUTED, lw=1, ls=":")
-    ax2.set_ylabel("Daily high (F)")
-    ax2.set_xlabel("Day of cycle")
-    ax2.legend(frameon=False, loc="upper left", ncol=2)
-    for a in (ax1, ax2):
-        a.axvline(half, color=MUTED, lw=1)
-        a.grid(axis="y", alpha=0.3)
-        a.spines[["top", "right"]].set_visible(False)
-    ax2.set_xlim(0.5, n_days + 0.5)
+    # ax2.plot(x_now, so_far["temp_f"], color=TEMP, lw=2, label="This cycle")
+    # ax2.plot(x_ly, last_year["temp_f"], color=LAST_YEAR, lw=1.5, label="Last year")
+    # ax2.axhline(config.AC_BASE_TEMP_F, color=MUTED, lw=1, ls=":")
+    # ax2.set_ylabel("Daily high (F)")
+    # ax2.set_xlabel("Day of cycle")
+    # ax2.legend(frameon=False, loc="upper left", ncol=2)
+    ax1.set_xlabel("Day of cycle")
+    ax1.axvline(half, color=MUTED, lw=1)
+    ax1.grid(axis="y", alpha=0.3)
+    ax1.spines[["top", "right"]].set_visible(False)
+    ax1.set_xlim(0.5, n_days + 0.5)
     fig.tight_layout()
     st.pyplot(fig)
 
@@ -104,28 +107,42 @@ with right:
         st.metric("Usage vs same cycle last year", f"{r['pct_change']:+.0%}",
                   f"{r['avg_kwh_day']:.1f} vs {r['baseline_kwh_day']:.1f} kWh/day",
                   delta_color="off")
-        st.metric("After adjusting for weather", f"{r['weather_adj_change']:+.0%}",
-                  f"{r['temp_diff_f']:+.1f}F vs last year", delta_color="off")
+        # weather check off for the initial demo
+        # st.metric("After adjusting for weather", f"{r['weather_adj_change']:+.0%}",
+        #           f"{r['temp_diff_f']:+.1f}F vs last year", delta_color="off")
 
         st.markdown("**Rules**")
-        check = lambda ok: "✅" if ok else "❌"
+        # each rule as a plain sentence: the actual number, then what it takes to alert.
+        # \$ so markdown doesn't treat it as math
+        up = lambda x: "up" if x >= 0 else "down"
+        # weather check off for the initial demo
+        # home = r["weather_adj_change"] > config.PCT_THRESHOLD
+        # cause = ""
+        # if r["would_alert"]:
+        #     cause = f", so the cause looks like **{'the home' if home else 'weather'}**"
         st.markdown(
-            f"{check(r['passes_pct'])} Usage more than {config.PCT_THRESHOLD:.0%} above last year  \n"
-            f"{check(r['passes_dollar'])} Bill more than ${config.DOLLAR_THRESHOLD:.0f} higher  \n"
-            f"{check(r['weather_adj_change'] > config.PCT_THRESHOLD)} Still more than "
-            f"{config.PCT_THRESHOLD:.0%} after weather (means cause = home)  \n"
-            f"{'⚠️' if r['crosses_tier2'] else '➖'} Projection crosses 1000 kWh (Tier 2)"
+            f"- Usage is {up(r['pct_change'])} {abs(r['pct_change']):.1%} vs last year "
+            f"(alerts at more than {config.PCT_THRESHOLD:.0%})\n"
+            f"- Bill is {up(r['bill_diff'])} \\${abs(r['bill_diff']):.0f} vs last year "
+            f"(alerts at more than \\${config.DOLLAR_THRESHOLD:.0f})\n"
+            # f"- After adjusting for weather, usage is {up(r['weather_adj_change'])} "
+            # f"{abs(r['weather_adj_change']):.1%}{cause}\n"
+            f"- Projected use is {r['projected_kwh']:,.0f} kWh, "
+            f"{'over' if r['crosses_tier2'] else 'under'} the 1,000 kWh Tier 2 line"
         )
 
     st.markdown("**Alert status**")
     if decision is None:
         if r["status"] == "ok" and r["would_alert"]:
-            st.warning(f"Tracking: on pace to alert ({r['cause']}). Decision on day {half}.")
+            # st.warning(f"Tracking: on pace to alert ({r['cause']}). Decision on day {half}.")
+            st.warning(f"Tracking: on pace to alert. Decision on day {half}.")
         else:
             st.write(f"Waiting for day {half} to decide.")
     elif decision["would_alert"]:
-        st.error(f"Alert sent on day {half}. Cause: {decision['cause']}")
+        # st.error(f"Alert sent on day {half}. Cause: {decision['cause']}")
+        st.error(f"Alert sent on day {half}.")
         st.markdown("**Customer message**")
-        st.write(decision["message"])
+        # \$ so the two dollar amounts don't get read as a math block
+        st.write(decision["message"].replace("$", "\\$"))
     else:
         st.success(f"No alert. Day {half} check passed.")

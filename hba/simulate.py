@@ -10,10 +10,12 @@ PROFILES = {
 }
 
 
+# every day of the simulation, Dec 2024 to Nov 2026
 def make_dates():
     return pd.date_range(config.SIM_START, config.SIM_END, freq="D")
 
 
+# fake daily high temps: a seasonal curve plus random noise
 def make_weather(dates):
     # seasonal curve peaking around Aug 1 (day 213)
     doy = dates.dayofyear.values
@@ -29,6 +31,7 @@ def make_weather(dates):
     return seasonal + noise
 
 
+# extra degrees for the "hot" profile: a hotter summer 2026 plus a september heat wave
 def hot_summer_extra(dates):
     extra = np.zeros(len(dates))
 
@@ -46,6 +49,8 @@ def hot_summer_extra(dates):
     return extra
 
 
+# daily kWh for a normal house: base use, a bit more on weekends, heating when it's
+# cold, AC when it's hot
 def normal_house_kwh(dates, temps):
     weekend = dates.dayofweek >= 5
     kwh = (16
@@ -57,6 +62,7 @@ def normal_house_kwh(dates, temps):
     return np.maximum(kwh, 4)
 
 
+# extra kWh from charging an EV, starting Aug 9 2026 (less on weekends)
 def ev_charging_kwh(dates):
     rng = np.random.default_rng(config.EV_SEED)
     weekend = dates.dayofweek >= 5
@@ -64,6 +70,7 @@ def ev_charging_kwh(dates):
     return ev * (dates >= pd.Timestamp("2026-08-09"))
 
 
+# builds one fake customer's daily kWh + temps for a profile (steady, ev, or hot)
 def make_profile(name):
     # same seeds for every profile, so the only difference is the story
     dates = make_dates()

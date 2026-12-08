@@ -5,6 +5,7 @@ import pandas as pd
 from hba.config import CYCLE_START_MONTHS
 
 
+# finds the start of the billing cycle a date falls in
 def cycle_start_for(date):
     # walk back month by month until we hit a cycle start month
     date = pd.Timestamp(date)
@@ -17,25 +18,28 @@ def cycle_start_for(date):
     return pd.Timestamp(year, month, 1)
 
 
+# last day of a cycle. cycles are 2 calendar months, so it's the day before the next start
 def cycle_end(start):
-    # cycles are 2 calendar months, so the end is the day before the next start
     return pd.Timestamp(start) + pd.DateOffset(months=2) - pd.Timedelta(days=1)
 
 
+# how many days are in a cycle, counting both ends
 def cycle_length(start):
     return (cycle_end(start) - pd.Timestamp(start)).days + 1
 
 
+# the day the alert call gets made: days / 2 rounded up, so day 31 of 61
 def halfway_day(start):
     return math.ceil(cycle_length(start) / 2)
 
 
+# start of the same cycle one year earlier, which is what we compare against
 def same_cycle_last_year(start):
     return pd.Timestamp(start) - pd.DateOffset(years=1)
 
 
+# all cycle start dates from first to last, inclusive
 def cycle_starts_between(first, last):
-    # all cycle start dates from first to last, inclusive
     starts = []
     s = cycle_start_for(first)
     while s <= pd.Timestamp(last):
@@ -44,8 +48,8 @@ def cycle_starts_between(first, last):
     return starts
 
 
+# readable name for a cycle, like "Aug-Sep 2026" or "Dec 2025-Jan 2026" when it crosses the new year
 def cycle_label(start):
-    # "Aug-Sep 2026", or "Dec 2025-Jan 2026" when it crosses the new year
     start = pd.Timestamp(start)
     end = cycle_end(start)
     if start.year == end.year:
