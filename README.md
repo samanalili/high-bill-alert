@@ -4,6 +4,14 @@ Warns residential customers at the halfway point of a billing cycle when they're
 for a bill much higher than the same cycle last year, and says whether it looks like
 weather or something at home.
 
+## Live demo
+
+https://samanalili.github.io/high-bill-alert/
+
+Both apps run in the browser with [stlite](https://github.com/whitphx/stlite), so GitHub Pages can host
+them with no server. The first load takes a bit while Python downloads. `index.html`, `poc.html`,
+`job.html` and `site.js` are the site; the sample data in `data/` is all made up.
+
 ## Setup
 
     conda activate high-bill-alert     # or: pip install -r requirements.txt
