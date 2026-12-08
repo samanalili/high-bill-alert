@@ -11,6 +11,9 @@ venv/
 
 # Local billing and customer data
 data/*.csv
+# fake sample data, the github pages demo needs these two
+!data/billing.csv
+!data/mdms_daily_usage.csv
 
 # generated alert emails
 data/emails/

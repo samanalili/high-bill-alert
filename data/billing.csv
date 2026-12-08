@@ -1,0 +1,9 @@
+account_id,customer_type,cycle_start,cycle_end,last_year_kwh,last_year_bill,years_of_history,opted_out,contact_pref,budget_billing
+A1001,residential,2026-08-01,2026-09-30,1249.9,391.6,6,False,text,False
+A1002,residential,2026-08-01,2026-09-30,1200.2,373.36,9,False,email,False
+A1003,residential,2026-08-01,2026-09-30,1100.0,336.6,4,False,my_account,False
+A1004,residential,2026-08-01,2026-09-30,899.8,269.85,1,False,email,False
+A1005,commercial,2026-08-01,2026-09-30,4199.8,1474.0,12,False,email,False
+A1006,residential,2026-08-01,2026-09-30,1000.2,299.98,5,True,text,False
+A1007,residential,2026-08-01,2026-09-30,1150.2,355.02,7,False,email,False
+A1008,residential,2026-08-01,2026-09-30,1249.9,391.6,8,False,email,True
